@@ -1,4 +1,11 @@
 import React from 'react'
+export const metadata ={
+  title: 'about',
+  description:'helloooooo'
+} 
+
+
+
 
 export default function page() {
   return (
