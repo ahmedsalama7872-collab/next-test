@@ -15,9 +15,10 @@ export default function NavbarCom() {
 
     const paths = [
         {title:'home',link:'/'},
-        {title:'about',link:'about'},
-        {title:'services',link:'services'},
-        {title:'prices',link:'prices'}
+        {title:'about',link:'/about'},
+        {title:'services',link:'/services'},
+        {title:'prices',link:'/prices'},
+        {title:'signup',link:'/signup'}
     ] 
 
   return (
