@@ -1,14 +1,15 @@
 import React from 'react'
 import SignUp from './SignUp'
 import Image from 'next/image'
-import img5 from 'src/assets/images (1).jpg'
+import img5 from 'src/assets/2e5810ff3e-e750761ebcd4ae5907db.png'
 export default function page() {
   return (
-    <div className='grid-cols-12'>
-        <div className='col-span-10'>
-        <Image src={img5} alt='signup'/>
+    <div className='grid grid-cols-12 w-[70%] mx-auto pt-30'>
+        <div className='col-span-5 '>
+        <Image src={img5} alt='signup' className='shadow-2xl h-fit'/>
         </div>
-        <div className='col-span-2'>
+        <div></div>
+        <div className='col-span-5 shadow-2xl rounded-2xl p-10'>
             <SignUp/>
         </div>
     </div>
