@@ -3,7 +3,7 @@
 
 import React from 'react'
 import { Field, FieldGroup, FieldLabel } from 'src/components/ui/field'
-import { Input } from "@/components/ui/input"
+import { Input } from "src/components/ui/input"
 export default function SignUp() {
   return (
     
@@ -11,10 +11,10 @@ export default function SignUp() {
     <form>
         <FieldGroup>
             <Field>
-                <FieldLabel>
+                <FieldLabel htmlFor='name'>
                     Name
                 </FieldLabel>
-                <Input plac/>
+                <Input placeholder='enter your name' id='name'/>
             </Field>
         </FieldGroup>
     </form>
