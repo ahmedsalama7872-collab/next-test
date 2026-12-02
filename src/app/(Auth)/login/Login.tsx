@@ -1,0 +1,49 @@
+'use client'
+import { zodResolver } from '@hookform/resolvers/zod'
+import React from 'react'
+import { Controller, useForm } from 'react-hook-form'
+import {schema2} from './schema2'
+import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/field'
+import { Input } from 'src/components/ui/input'
+import { Button } from 'src/components/ui/button'
+import { cn } from 'cn'
+import { handleLogin } from './login.api'
+export default function Login() {
+  
+  const {handleSubmit,control} = useForm(
+    {
+        defaultValues:{
+            email:'',
+            password:''
+        },
+        resolver:zodResolver(schema2)
+    }
+  )
+  
+  
+    return (
+    <form onSubmit={handleSubmit((data)=>{handleLogin(data)})}>
+        <h2 className='text-3xl font-bold mb-8'>Log In</h2>
+        <FieldGroup>
+
+        <Controller name='email' control={control} render={({field,fieldState})=>(
+            <Field>
+                <FieldLabel htmlFor='email'>Email</FieldLabel>
+                <Input id='email' {...field} placeholder='enter your email'/>
+                <FieldError>{fieldState.error?.message}</FieldError>
+            </Field>
+        )}/>
+
+
+        <Controller name='password' control={control} render={({field,fieldState})=>(
+            <Field>
+                <FieldLabel htmlFor='password'>password</FieldLabel>
+                <Input id='password' {...field}  type='password' placeholder='enter your password'/>
+                <FieldError>{fieldState.error?.message}</FieldError>
+            </Field>
+        )}/>
+        </FieldGroup>
+        <Button type='submit' className={cn('w-full mt-6')}>Log In</Button>
+    </form>
+  )
+}

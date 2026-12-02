@@ -6,7 +6,7 @@ import { Controller, useForm } from 'react-hook-form'
 import { Button } from 'src/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/field'
 import { Input } from "src/components/ui/input"
-import {schema} from 'src/app/signup/schema'
+import {schema} from 'src/app/(Auth)/signup/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
 import { handleSignUp } from './signup.api'
@@ -20,7 +20,8 @@ export default function SignUp() {
             name:'',
             email:'',
             password:'',
-
+            rePassword:'',
+            phone:''
         }
     }
   )
@@ -29,6 +30,7 @@ export default function SignUp() {
     
     <>
         <form onSubmit={handleSubmit((data)=>{handleSignUp(data)})}>
+            <h2 className='mb-8 font-bold text-3xl'>Sign Up</h2>
             <FieldGroup>
                 <Controller control={control} name='name' render={({field,fieldState})=>
                 (
@@ -52,7 +54,7 @@ export default function SignUp() {
                 (
                     <Field>
                         <FieldLabel htmlFor='password'>password</FieldLabel>
-                        <Input id='password' placeholder='Enter a Password' {...field}/>
+                        <Input type='password' id='password' placeholder='Enter a Password' {...field}/>
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </Field>
                 )
@@ -61,7 +63,7 @@ export default function SignUp() {
                 (
                     <Field>
                         <FieldLabel htmlFor='rePassword'>rePassword</FieldLabel>
-                        <Input id='rePassword' placeholder='Enter Password Again' {...field}/>
+                        <Input type='password' id='rePassword' placeholder='Enter Password Again' {...field}/>
                         <FieldError>{fieldState.error?.message}</FieldError>
                     </Field>
                 )

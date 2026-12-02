@@ -18,7 +18,8 @@ export default function NavbarCom() {
         {title:'about',link:'/about'},
         {title:'services',link:'/services'},
         {title:'prices',link:'/prices'},
-        {title:'signup',link:'/signup'}
+        {title:'signup',link:'/signup'},
+        {title:'login',link:'/login'}
     ] 
 
   return (
