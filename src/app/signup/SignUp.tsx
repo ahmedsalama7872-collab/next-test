@@ -9,7 +9,7 @@ import { Input } from "src/components/ui/input"
 import {schema} from 'src/app/signup/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
-
+import { handleSignUp } from './signup.api'
 
 export default function SignUp() {
     
@@ -25,12 +25,10 @@ export default function SignUp() {
     }
   )
     
-    
-   
   return (
     
     <>
-        <form onSubmit={handleSubmit((data)=>{console.log(data)})}>
+        <form onSubmit={handleSubmit((data)=>{handleSignUp(data)})}>
             <FieldGroup>
                 <Controller control={control} name='name' render={({field,fieldState})=>
                 (
