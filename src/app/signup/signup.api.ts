@@ -1,1 +1,3 @@
-export const handleSignUp()={}
+export const handleSignUp=async()=>{
+
+}

@@ -40,7 +40,7 @@ export default function NavbarCom() {
         {
             paths.map((link)=>{
                 return(
-                    <Link key={link.title} className={pathName==link.link?`text-amber-600`:``} href={link.link}>{link.title}</Link>
+                    <Link key={link.title} className={pathName==link.link?`text-green-600`:``} href={link.link}>{link.title}</Link>
 
                 )
             })

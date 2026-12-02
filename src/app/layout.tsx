@@ -21,8 +21,11 @@ export default function layout({children}:LayoutProps<"/">) {
        <head>
       </head>
       <body>
-        <NavbarCom />
+        <div className="w-[90%] mx-auto">
+          
+        <NavbarCom/>
         {children}
+        </div>
       </body>
     </html>
   )

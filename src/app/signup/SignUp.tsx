@@ -8,41 +8,78 @@ import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/fie
 import { Input } from "src/components/ui/input"
 import {schema} from 'src/app/signup/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { cn } from 'cn'
+
+
 export default function SignUp() {
     
-  
+  const {handleSubmit,control}= useForm(
+    {
+        resolver:zodResolver(schema),
+        defaultValues:{
+            name:'',
+            email:'',
+            password:'',
+
+        }
+    }
+  )
     
     
-    const form = useForm({
-        resolver: zodResolver(schema),
-        defaultValues:{name:''}
-    })
+   
   return (
     
     <>
-    <form onSubmit={form.handleSubmit((data)=>console.log(data))}>
-        <FieldGroup>
-            <Controller control={form.control} name='name' render={({field,fieldState})=>(
-            <Field>
-                <FieldLabel htmlFor='name'>
-                    Name
-                </FieldLabel>
-                <Input placeholder='enter your name' id='name' {...field}/>
-                <FieldError>{fieldState.error?.message}</FieldError>
-            </Field>
-            )}/>
-            <Controller control={form.control} email='email' render={({field,fieldState})=>(
-            <Field>
-                <FieldLabel htmlFor='email'>
-                    email
-                </FieldLabel>
-                <Input placeholder='enter your email' id='email' {...field}/>
-                <FieldError>{fieldState.error?.message}</FieldError>
-            </Field>
-            )}/>
-            <Button type='submit'>Sign Up</Button>
-        </FieldGroup>
-    </form>
+        <form onSubmit={handleSubmit((data)=>{console.log(data)})}>
+            <FieldGroup>
+                <Controller control={control} name='name' render={({field,fieldState})=>
+                (
+                    <Field>
+                        <FieldLabel htmlFor='name'>Name</FieldLabel>
+                        <Input id='name' placeholder='Enter Your Name' {...field}/>
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Field>
+                )
+                }/>
+                <Controller control={control} name='email' render={({field,fieldState})=>
+                (
+                    <Field>
+                        <FieldLabel htmlFor='email'>email</FieldLabel>
+                        <Input id='email' placeholder='Enter Your Email' {...field}/>
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Field>
+                )
+                }/>
+                <Controller control={control} name='password' render={({field,fieldState})=>
+                (
+                    <Field>
+                        <FieldLabel htmlFor='password'>password</FieldLabel>
+                        <Input id='password' placeholder='Enter a Password' {...field}/>
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Field>
+                )
+                }/>
+                <Controller control={control} name='rePassword' render={({field,fieldState})=>
+                (
+                    <Field>
+                        <FieldLabel htmlFor='rePassword'>rePassword</FieldLabel>
+                        <Input id='rePassword' placeholder='Enter Password Again' {...field}/>
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Field>
+                )
+                }/>
+                <Controller control={control} name='phone' render={({field,fieldState})=>
+                (
+                    <Field>
+                        <FieldLabel htmlFor='phone'>phone</FieldLabel>
+                        <Input id='phone' placeholder='Enter Your phone' {...field}/>
+                        <FieldError>{fieldState.error?.message}</FieldError>
+                    </Field>
+                )
+                }/>
+            </FieldGroup>
+            <Button className={cn('mt-4 w-full')} type='submit'>Sign Up</Button>
+        </form>
     </>
   )
 }
@@ -61,10 +98,26 @@ export default function SignUp() {
 
 
 
-const form2 = useForm({
-    resolver:zodResolver(schema),
-    defaultValues:{name:'',
-        email:'',
-
-    }
-})
+// <form onSubmit={form.handleSubmit((data)=>console.log(data))}>
+//         <FieldGroup>
+//             <Controller control={form.control} name='name' render={({field,fieldState})=>(
+//             <Field>
+//                 <FieldLabel htmlFor='name'>
+//                     Name
+//                 </FieldLabel>
+//                 <Input placeholder='enter your name' id='name' {...field}/>
+//                 <FieldError>{fieldState.error?.message}</FieldError>
+//             </Field>
+//             )}/>
+//             <Controller control={form.control} name='email' render={({field,fieldState})=>(
+//             <Field>
+//                 <FieldLabel htmlFor='email'>
+//                     email
+//                 </FieldLabel>
+//                 <Input placeholder='enter your email' id='email' {...field}/>
+//                 <FieldError>{fieldState.error?.message}</FieldError>
+//             </Field>
+//             )}/>
+//             <Button type='submit'>Sign Up</Button>
+//         </FieldGroup>
+//     </form>
