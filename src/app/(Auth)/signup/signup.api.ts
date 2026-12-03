@@ -4,6 +4,6 @@ const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/auth/si
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify(data)
 })
-console.log(response);
-
+const res = await response.json();
+return res;
 }

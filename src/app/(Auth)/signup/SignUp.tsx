@@ -10,6 +10,7 @@ import {schema} from 'src/app/(Auth)/signup/schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
 import { handleSignUp } from './signup.api'
+import { toast } from 'src/components/ui/toast'
 
 export default function SignUp() {
     
@@ -25,11 +26,27 @@ export default function SignUp() {
         }
     }
   )
+
+async function handleRegister(data:any){
+   const resData = await handleSignUp(data);
+   console.log(resData);
+   
+    if (resData.message=='success'){
+        toast.add({
+            type: "success",
+            description: "Event has been created.",
+          })
+        
+    }
+    else{
+        toast.error(resData.message)
+    }
+}
     
   return (
     
     <>
-        <form onSubmit={handleSubmit((data)=>{handleSignUp(data)})}>
+        <form onSubmit={handleSubmit((data)=>{handleRegister(data)})}>
             <h2 className='mb-8 font-bold text-3xl'>Sign Up</h2>
             <FieldGroup>
                 <Controller control={control} name='name' render={({field,fieldState})=>

@@ -4,6 +4,7 @@ import "./globals.css";
 import React from 'react'
 import { Geist, Inter } from "next/font/google";
 import { cn } from "src/lib/utils";
+import { Toaster } from "src/components/ui/toast";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -25,6 +26,7 @@ export default function layout({children}:LayoutProps<"/">) {
           
         <NavbarCom/>
         {children}
+        <Toaster/>
         </div>
       </body>
     </html>
