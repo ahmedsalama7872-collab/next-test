@@ -1,3 +1,4 @@
+'use server'
 import { cookies } from "next/headers";
 
 export const handleLogin = async(data:any)=>{
@@ -7,7 +8,10 @@ export const handleLogin = async(data:any)=>{
        body:JSON.stringify(data)
     })
     const responseData = await response.json();
-            const cookiesData = await cookies();
+    const cookiesData = await cookies();
+    if(responseData.message=='success'){
         cookiesData.set('userToken' , responseData.token)
+
+    }
     return responseData
 }
