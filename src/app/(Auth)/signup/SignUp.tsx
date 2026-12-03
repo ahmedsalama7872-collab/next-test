@@ -1,7 +1,7 @@
 'use client'
 
 
-import React from 'react'
+import React, { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import { Button } from 'src/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/field'
@@ -11,9 +11,11 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { cn } from 'cn'
 import { handleSignUp } from './signup.api'
 import { toast } from 'src/components/ui/toast'
+import { Spinner } from 'src/components/ui/spinner'
+import { useRouter } from 'next/navigation'
 
 export default function SignUp() {
-    
+    const [loading,setLoading] = useState(false)
   const {handleSubmit,control}= useForm(
     {
         resolver:zodResolver(schema),
@@ -26,8 +28,9 @@ export default function SignUp() {
         }
     }
   )
-
+const router = useRouter()
 async function handleRegister(data:any){
+    setLoading(true);
    const resData = await handleSignUp(data);
    console.log(resData);
    
@@ -36,10 +39,19 @@ async function handleRegister(data:any){
             type: "success",
             description: "Event has been created.",
           })
-        
+        setLoading(false);
+          setTimeout(() => {
+                    router.push('/')
+
+          }, 1000);
     }
     else{
-        toast.error(resData.message)
+         toast.add({
+            type: "error",
+            description: resData.message,
+          })
+        setLoading(false);
+
     }
 }
     
@@ -95,7 +107,7 @@ async function handleRegister(data:any){
                 )
                 }/>
             </FieldGroup>
-            <Button className={cn('mt-4 w-full')} type='submit'>Sign Up</Button>
+                {loading? <Button className={cn('mt-4 w-full')} type='button'> <Spinner/> Loading.........</Button>:<Button className={cn('mt-4 w-full')} type='submit'>Sign Up</Button>}
         </form>
     </>
   )

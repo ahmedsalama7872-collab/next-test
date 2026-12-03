@@ -1,6 +1,6 @@
 'use client'
 import { zodResolver } from '@hookform/resolvers/zod'
-import React from 'react'
+import React, { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
 import {schema2} from './schema2'
 import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/field'
@@ -8,8 +8,11 @@ import { Input } from 'src/components/ui/input'
 import { Button } from 'src/components/ui/button'
 import { cn } from 'cn'
 import { handleLogin } from './login.api'
+import { toast } from 'src/components/ui/toast'
+import { useRouter } from 'next/navigation'
 export default function Login() {
-  
+    const [loading,setLoading] = useState(false)
+  const router = useRouter();
   const {handleSubmit,control} = useForm(
     {
         defaultValues:{
@@ -20,9 +23,33 @@ export default function Login() {
     }
   )
   
-  
+  async function handleLog(data:any) {
+    setLoading(true)
+    const res = await handleLogin(data);
+    console.log(res);
+    if(res.message == 'success'){
+        toast.add({
+            type:'success',
+            description:'You Logged In Successfully'
+        })
+        setTimeout(() => {
+                    router.push('/')
+
+        }, 1000);
+        setLoading(false);
+
+    }
+    else{
+        toast.add({
+            type:'error',
+            description:res.message
+        })
+    setLoading(false);
+
+    }
+  }
     return (
-    <form onSubmit={handleSubmit((data)=>{handleLogin(data)})}>
+    <form onSubmit={handleSubmit((data)=>{handleLog(data)})}>
         <h2 className='text-3xl font-bold mb-8'>Log In</h2>
         <FieldGroup>
 
@@ -43,7 +70,7 @@ export default function Login() {
             </Field>
         )}/>
         </FieldGroup>
-        <Button type='submit' className={cn('w-full mt-6')}>Log In</Button>
+        {loading? <Button type='button' className={cn('w-full mt-6')}>Loading........</Button>:<Button type='submit' className={cn('w-full mt-6')}>Log In</Button>}
     </form>
   )
 }
