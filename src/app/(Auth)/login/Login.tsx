@@ -7,9 +7,9 @@ import { Field, FieldError, FieldGroup, FieldLabel } from 'src/components/ui/fie
 import { Input } from 'src/components/ui/input'
 import { Button } from 'src/components/ui/button'
 import { cn } from 'cn'
-import { handleLogin } from './login.api'
 import { toast } from 'src/components/ui/toast'
 import { useRouter } from 'next/navigation'
+import { signIn } from 'next-auth/react'
 export default function Login() {
     const [loading,setLoading] = useState(false)
   const router = useRouter();
@@ -25,9 +25,10 @@ export default function Login() {
   
   async function handleLog(data:any) {
     setLoading(true)
-    const res = await handleLogin(data);
+    const res = await signIn('credentials',{...data , redirect:false, callbackUrl:'/'})
     console.log(res);
-    if(res.message == 'success'){
+    
+    if(res?.ok == true){
         toast.add({
             type:'success',
             description:'You Logged In Successfully'
@@ -42,7 +43,7 @@ export default function Login() {
     else{
         toast.add({
             type:'error',
-            description:res.message
+            description:'Email Or Password Incorrect'
         })
     setLoading(false);
 
